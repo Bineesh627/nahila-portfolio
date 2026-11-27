@@ -1,0 +1,83 @@
+/* ==========================================================================
+   animations.css  ·  keyframes and motion-only styles
+   Transform + opacity only, for GPU-friendly animation.
+   ========================================================================== */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes floatYAlt {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(10px) rotate(1.5deg); }
+}
+
+@keyframes blobDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6%, 8%, 0) scale(1.08); }
+}
+
+@keyframes blobDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10%, -8%, 0) scale(1.12); }
+}
+
+@keyframes blobDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: .8; }
+  50% { transform: translate3d(-12%, 10%, 0); opacity: 1; }
+}
+
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(260%); }
+}
+
+@keyframes statusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(201, 130, 157, .6); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(201, 130, 157, 0); }
+}
+
+/* ---------- Applied animations ---------- */
+.blob--a { animation: blobDriftA 18s ease-in-out infinite; }
+.blob--b { animation: blobDriftB 22s ease-in-out infinite; }
+.blob--c { animation: blobDriftC 26s ease-in-out infinite; }
+
+.status-dot { animation: statusPulse 2.2s ease-out infinite; }
+
+.hero-chip__inner { animation: floatY 6s ease-in-out infinite; }
+.hero-chip--2 .hero-chip__inner { animation-name: floatYAlt; animation-duration: 7s; }
+.hero-chip--3 .hero-chip__inner { animation-duration: 8s; animation-delay: -2s; }
+.hero-chip--4 .hero-chip__inner { animation-name: floatYAlt; animation-duration: 6.5s; animation-delay: -3s; }
+
+.about__statement { animation: floatY 8s ease-in-out infinite; }
+
+/* Mobile menu: smooth fade-in for links */
+@media (max-width: 991.98px) {
+  .navbar-collapse.show .nav-item,
+  .navbar-collapse.collapsing .nav-item { animation: menuItemIn .6s var(--ease) both; }
+  .navbar-collapse.show .nav-item:nth-child(2) { animation-delay: .05s; }
+  .navbar-collapse.show .nav-item:nth-child(3) { animation-delay: .1s; }
+  .navbar-collapse.show .nav-item:nth-child(4) { animation-delay: .15s; }
+  .navbar-collapse.show .nav-item:nth-child(5) { animation-delay: .2s; }
+  .navbar-collapse.show .nav-item:nth-child(6) { animation-delay: .25s; }
+}
+
+@keyframes menuItemIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .timeline__progress { transform: scaleY(1) !important; }
+  .cursor-glow { display: none; }
+}
