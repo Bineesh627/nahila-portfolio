@@ -29,6 +29,21 @@
     document.addEventListener('pointerleave', () => glow.classList.remove('is-active'));
   }
 
+  /* ----- Hero badge + chips: gentle mouse parallax ----- */
+  const hero = document.querySelector('.hero');
+  const visual = document.querySelector('.hero__visual');
+  if (hero && visual && finePointer && !reduceMotion) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      visual.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+      visual.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      visual.style.setProperty('--mx', 0);
+      visual.style.setProperty('--my', 0);
+    });
+  }
+
   /* ----- Subtle card tilt ----- */
   if (finePointer && !reduceMotion) {
     const MAX = 5; // degrees

@@ -61,7 +61,7 @@
     .from('.hero__actions .btn', { y: 20, opacity: 0, duration: 0.7, stagger: 0.12, clearProps: 'transform,opacity' }, '-=0.5')
     .from('.portrait', { y: 40, opacity: 0, scale: 0.94, duration: 1.2, clearProps: 'opacity,scale' }, '-=1.3')
     .from('.hero__badge', { opacity: 0, duration: 1 }, '-=0.9')
-    .from('.hero-chip', { scale: 0.6, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'back.out(1.6)' }, '-=0.7')
+    .from('.hero-chip', { scale: 0.6, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, '-=0.7')
     .from('.hero__scroll', { opacity: 0, y: -10, duration: 0.6 }, '-=0.3');
 
   /* Gentle parallax on hero background text */

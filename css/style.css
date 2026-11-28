@@ -446,3 +446,18 @@ h1, h2, h3, h4 { margin: 0; }
 .contact__profile div { display: grid; line-height: 1.35; }
 .contact__profile strong { color: var(--c-white); font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
 .contact__profile span { color: var(--c-pink-70); font-size: .85rem; }
+
+/* ---------- 20. Hero decoration: badge + chips ---------- */
+.hero__badge { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -14px); transition: translate .6s var(--ease); filter: drop-shadow(0 0 14px rgba(201, 130, 157, .35)); }
+.badge-orbit { stroke: rgba(201, 130, 157, .7); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.badge-core { fill: var(--c-rose); transform-box: fill-box; transform-origin: center; }
+
+.hero-chip { translate: calc(var(--mx, 0) * var(--depth, 18) * 1px) calc(var(--my, 0) * var(--depth, 18) * 1px); transition: translate .6s var(--ease); }
+.hero-chip--1 { --depth: 24; }
+.hero-chip--2 { --depth: -18; }
+.hero-chip--3 { --depth: 30; }
+.hero-chip--4 { --depth: -22; }
+.hero-chip__inner { position: relative; overflow: hidden; cursor: default; transition: border-color .4s, color .4s; }
+.hero-chip__inner:hover { border-color: var(--c-rose); color: var(--c-white); }
+.hero-chip__inner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%); transform: translateX(-130%); pointer-events: none; }
+.hero-chip i { display: inline-block; }

@@ -70,6 +70,34 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- Hero badge + chips: richer motion ---------- */
+@keyframes spinReverse { to { transform: rotate(-360deg); } }
+@keyframes corePulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.9); opacity: .55; } }
+@keyframes chipShimmer { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes chipRing { 0% { box-shadow: 0 0 0 0 rgba(201, 130, 157, .55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(201, 130, 157, 0); } }
+@keyframes iconSearch { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(-14deg); } }
+@keyframes iconWrite { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(10deg); } }
+@keyframes iconPing { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes iconBars { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+.badge-orbit { animation: spinReverse 18s linear infinite; }
+.badge-core { animation: corePulse 2.4s ease-in-out infinite; }
+
+.hero-chip__inner { animation: floatY 6s ease-in-out infinite, chipRing 3.4s ease-out infinite; }
+.hero-chip--2 .hero-chip__inner { animation: floatYAlt 7s ease-in-out infinite, chipRing 3.4s ease-out .8s infinite; }
+.hero-chip--3 .hero-chip__inner { animation: floatY 8s ease-in-out -2s infinite, chipRing 3.4s ease-out 1.6s infinite; }
+.hero-chip--4 .hero-chip__inner { animation: floatYAlt 6.5s ease-in-out -3s infinite, chipRing 3.4s ease-out 2.4s infinite; }
+.hero-chip__inner::after { animation: chipShimmer 5.5s ease-in-out infinite; }
+.hero-chip--2 .hero-chip__inner::after { animation-delay: 1.2s; }
+.hero-chip--3 .hero-chip__inner::after { animation-delay: 2.4s; }
+.hero-chip--4 .hero-chip__inner::after { animation-delay: 3.6s; }
+
+.hero-chip--1 i { animation: iconSearch 3.2s ease-in-out infinite; }
+.hero-chip--2 i { animation: iconWrite 3.6s ease-in-out infinite; }
+.hero-chip--3 i { animation: iconPing 2.6s ease-in-out infinite; }
+.hero-chip--4 i { animation: iconBars 2.2s ease-in-out infinite; }
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -80,4 +108,10 @@
   }
   .timeline__progress { transform: scaleY(1) !important; }
   .cursor-glow { display: none; }
+
+  /* Decorative hero badge + chips stay softly animated (small, slow, no parallax) */
+  .hero__badge { animation: spin 60s linear infinite !important; animation-duration: 60s !important; animation-iteration-count: infinite !important; }
+  .hero-chip__inner { animation: floatSoft 8s ease-in-out infinite !important; animation-duration: 8s !important; animation-iteration-count: infinite !important; }
+  .hero-chip__inner::after { display: none; }
+  .hero-chip i { animation: none !important; }
 }
