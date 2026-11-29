@@ -11,8 +11,6 @@
 /* Laptop and below */
 @media (max-width: 1199.98px) {
   .timeline { --date-w: 170px; --gap: 3rem; }
-  .hero-chip--1 { right: 0; }
-  .hero-chip--3 { right: -.5rem; }
 }
 
 /* Tablet and below: collapsed navigation */
@@ -47,16 +45,20 @@
   .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
   .hero__visual { padding: 1.25rem; }
   .hero__badge { width: 110px; height: 110px; left: -.5rem; top: -1rem; font-size: 14px; }
-  .hero-chip--2 { left: -.25rem; }
-  .hero-chip--3 { right: -.25rem; }
-  .hero-chip--1 { right: .25rem; }
+  .hero-chip--1 { top: 9%; right: .25rem; }
+  .hero-chip--5 { top: 37%; right: -.25rem; }
+  .hero-chip--3 { top: 64%; bottom: auto; right: -.1rem; }
+  .hero-chip--2 { top: 30%; left: -.25rem; }
+  .hero-chip--6 { top: 56%; left: -.25rem; }
+  .hero-chip--4 { bottom: .1rem; left: 22%; }
+  .hero-chip__inner { font-size: .78rem; padding: .4rem .8rem; }
 
   .about__visual { padding-left: .75rem; }
   .about__statement { right: 0; max-width: 230px; }
 
   .expertise-grid { grid-template-columns: 1fr; }
   .skill-card:nth-child(n) { grid-column: span 1; }
-  .skill-card:nth-child(1) ul, .skill-card:nth-child(8) ul { columns: 1; }
+  .skill-card:nth-child(1) ul { columns: 1; }
 
   /* Timeline stacks: line on the left, date above the card */
   .section-head--photo { align-items: flex-start; flex-direction: column-reverse; gap: 1.75rem; }

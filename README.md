@@ -38,7 +38,7 @@ nahila-portfolio/
 ## Things to fill in before publishing
 
 1. **Photos** – the four supplied portraits are already placed (hero, About, Experience header, Contact). To swap one, replace the file keeping the same name and update the `alt` text in `index.html`.
-2. **LinkedIn** – set `linkedinUrl` at the top of `js/main.js`. Until then, LinkedIn buttons show a "soon" tag and don't link anywhere.
+2. **LinkedIn** – already set via `linkedinUrl` at the top of `js/main.js`. Change it there if the profile URL changes (it is also in the `sameAs` field of the schema in `index.html`).
 3. **SEO URLs** – in `index.html`, replace the `https://www.example.com/` placeholders (`canonical`, `og:url`, `og:image`) and add an `og-image.jpg` (1200×630).
 4. **Status chip** – the hero chip reads "Digital Marketer · Kerala, India". Edit freely.
 5. **Certificates** – drop scans/images into `assets/certificates/` if you want to link them from the cards.

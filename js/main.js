@@ -8,8 +8,8 @@
   window.PORTFOLIO_CONFIG = Object.freeze({
     email: 'nahilanazar777@gmail.com',
     // Add the verified LinkedIn profile URL, e.g. 'https://www.linkedin.com/in/your-handle/'
-    // While empty, LinkedIn buttons show a "soon" tag and do not link anywhere.
-    linkedinUrl: ''
+    // If left empty, LinkedIn buttons show a "soon" tag and do not link anywhere.
+    linkedinUrl: 'https://www.linkedin.com/in/nahila-nazar-9a632b250/'
   });
   const CFG = window.PORTFOLIO_CONFIG;
 
