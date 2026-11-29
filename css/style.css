@@ -232,7 +232,8 @@ h1, h2, h3, h4 { margin: 0; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
 /* word-split helpers (created by JS) */
-.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+/* padding + matching negative margin keeps italic overhangs (e.g. the "d" in Brand) from being clipped */
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em .18em .16em .08em; margin: -.12em -.18em -.16em -.08em; }
 .word-inner { display: inline-block; will-change: transform; }
 
 /* portrait composition */
